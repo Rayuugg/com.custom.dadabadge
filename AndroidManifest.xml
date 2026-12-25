@@ -5,11 +5,13 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- 允许动态获取任意已安装应用的名称与图标 -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
 
     <application
         android:allowBackup="false"
         android:icon="@drawable/ic_dada_status"
-        android:label="DadaBadge">
+        android:label="AppStatusBadge">
 
         <service
             android:name=".BadgeService"
@@ -17,7 +19,7 @@
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="rider_status_indicator" />
+                android:value="multi_app_status_indicator" />
         </service>
     </application>
 </manifest>
